@@ -1,0 +1,194 @@
+/* ===== Cyberpunk Base ===== */
+:root{
+  --bg: #0f0f0f;
+  --panel: #1a1a1a;
+  --text: #00ff99;
+  --accent: #ff00ff;
+  --accent-2: #ff0066;
+  --border: #00ff99;
+  --muted: #a7f3d0;
+  --danger: #ff3366;
+  --success: #00ffa6;
+  --shadow-neon: 0 0 20px var(--border), inset 0 0 10px var(--accent);
+  --radius: 10px;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* ===== Contenedor principal (tarjeta) ===== */
+.cyber.app{
+  width:min(900px, 94vw);
+  margin: 40px auto;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-neon);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea de scan (adorno) */
+.scanline{
+  position:absolute; left:0; right:0; top:-100%;
+  height:140%; pointer-events:none;
+  background: linear-gradient(to bottom,
+    rgba(0,255,153,0) 0%,
+    rgba(0,255,153,.07) 50%,
+    rgba(0,255,153,0) 100%);
+  animation: scan 6s linear infinite;
+}
+@keyframes scan{ 0%{transform:translateY(-100%)} 100%{transform:translateY(100%)} }
+
+/* ===== Títulos ===== */
+h1{
+  text-align:center;
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+  font-size: 22px;
+  margin: 0 0 20px;
+}
+
+/* ===== Formulario ===== */
+.input-group, #form{
+  display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 18px;
+}
+
+#tarea{
+  flex:1 1 260px;
+  padding: 12px;
+  background: transparent;
+  border: 2px solid var(--border);
+  color: #fff;
+  border-radius: 6px;
+  min-width: 0;
+  outline: none;
+}
+#tarea::placeholder{ color:#b7ffe6; opacity:.6; }
+
+#form button, #add-task-btn{
+  padding: 12px 14px;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s, transform .05s, box-shadow .2s;
+}
+#form button:hover, #add-task-btn:hover{
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
+}
+#form button:active, #add-task-btn:active{ transform: translateY(1px); }
+
+/* ===== Lista ===== */
+#lista{
+  list-style:none; margin:0; padding:0;
+}
+#lista li{
+  background: #0f0f0f;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #fff;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  box-shadow: inset 0 0 10px rgba(255,0,255,0.15);
+}
+
+/* Texto de la tarea */
+#lista li > span{
+  flex:1 1 auto; word-break: break-word; min-width: 180px; cursor: pointer;
+}
+
+/* Estado completada (tu clase .hecho del JS) */
+.hecho{
+  text-decoration: line-through;
+  opacity: .6;
+  color: var(--muted);
+}
+
+/* Campo de edición inline (tu clase .edit-input del JS) */
+.edit-input{
+  flex:1 1 auto;
+  padding: 10px;
+  background: transparent;
+  border: 2px dashed var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  outline:none;
+}
+
+/* Botones dentro de cada tarea (los creas con JS) */
+#lista li button{
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, transform .05s, box-shadow .2s;
+}
+#lista li button:hover{
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 10px var(--accent);
+}
+#lista li button:active{ transform: translateY(1px); }
+
+/* Si en tu JS usas clases para identificar botones, puedes afinarlas: */
+.btn-completada{
+  border-color: var(--success);
+  color: var(--success);
+}
+.btn-completada:hover{ box-shadow:0 0 10px var(--success); color:#0f0; border-color:#0f0; }
+.btn-eliminar{
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-eliminar:hover{ box-shadow:0 0 10px var(--danger); color:#ff5a7a; border-color:#ff5a7a; }
+
+/* ===== Contador ===== */
+#contador{
+  margin-top: 10px;
+  color: #b7ffe6;
+  text-align: right;
+  font-size: 12px;
+  opacity: .9;
+  border-top: 2px dashed var(--border);
+  padding-top: 12px;
+}
+
+/* ===== Scrollbar neon ===== */
+::-webkit-scrollbar{ width: 6px; }
+::-webkit-scrollbar-thumb{ background: var(--border); }
+
+/* ===== Responsive ===== */
+@media (max-width: 560px){
+  #form{ flex-direction: column; }
+  #form button{ width:100%; }
+  #lista li{ flex-direction: column; align-items: stretch; }
+  #lista li button{ width:100%; }
+}
+
+/* El <li> debe poder contener el overlay */
+#lista li{
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay de explosión */
+.explosion{
+  position: absolute;
+  inset: 0;                 /* top:0; right:0; bottom:0; left:0 */
+  background: url('explosion.gif') center center no-repeat;
+  background-size: cover;
+  pointer-events: none;     /* no bloquea clicks */
+}

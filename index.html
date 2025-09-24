@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Lista de tareas</title>
+  <!-- Fuente de codepen -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="cyber app">
+    <h1>Mis Tareas</h1>
+
+    <form id="form" class="input-group">
+      <input id="tarea" type="text" placeholder="Añade una nueva Tarea..." />
+      <button type="submit" id="add-task-btn">Agregar</button>
+    </form>
+
+    <ul id="lista"></ul>
+    <p id="contador">0 tareas · 0 pendientes</p>
+
+    <div class="scanline"></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
